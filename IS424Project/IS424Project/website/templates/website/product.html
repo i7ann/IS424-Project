@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+          crossorigin="anonymous">
+    <link href="{% static 'website/style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container mt-3">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a href="{% url 'logout' %}">
+          <button type="button">Logout</button>
+          </a>
+          <a href="{% url 'cart' %}">
+          <button type="button">Cart</button>
+          </a>
+          <a href="{% url 'products' %}">
+          <button type="button">Main Menu</button>
+          </a>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-12 text-center">
+          <h1 class="top-text">{{ product.name }}</h1>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 text-center">
+            <img src="{{ product.image.url }}" 
+                             alt="{{ product.name }}" 
+                             style="width: 100%; height: 200px; object-fit: cover;">
+            <p>{{ product.description }}</p>
+            <p>{{ product.price }} SAR</p>
+            <form method="post">
+            {% csrf_token %}
+            amount:
+            <select name="amount">
+                {% for i in list %}
+                <option value="{{i}}">{{ i }}</option>
+                {% endfor %}
+            </select><br><br>
+            <input id="Add" type="submit" value="Add">
+            </form>
+            <a href="{% url 'cart' %}">
+          <button type="button">Cart</button>
+          </a>
+        </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+          crossorigin="anonymous">
+    <link href="{% static 'website/style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container mt-3">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a href="{% url 'logout' %}">
+          <button type="button">Logout</button>
+          </a>
+          <a href="{% url 'cart' %}">
+          <button type="button">Cart</button>
+          </a>
+          <a href="{% url 'products' %}">
+          <button type="button">Main Menu</button>
+          </a>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-12 text-center">
+          <h1 class="top-text">Shopping Cart</h1>
+        </div>
+      </div>
+      {% if orders %}
+      <div class="row">
+        <div class="col-12 text-center"> 
+                    <table id="cart-table">
+                      <tbody>
+                        {% for order in orders %}
+                        <tr>
+                          <td>{{ order.id }} - {{ order.product.name }}</td>
+                          <td>Price: {{ order.product.price }} SAR</td>
+                          <td>Amount: {{ order.amount }}</td>                        
+                        </tr>
+                        {% endfor %}
+                        <tr>
+                          <td>Total: {{ total_price }} SAR</td>
+                        </tr>
+                      </tbody>
+                    </table>
+        </div>
+        </div>
+          {% else %}
+              <p>You have no products yet.</p>
+          {% endif %}
+    </div>
+  </body>
+</html>
