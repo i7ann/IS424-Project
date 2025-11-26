@@ -13,11 +13,14 @@ class Product(models.Model):
     name = models.CharField(unique=True)
     description = models.CharField()
     price = models.FloatField()
-    image = models.ImageField()
+    image = models.CharField()
 
-class Ordered_Product(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='ordered_products')
+class Order(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='users')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='ordered_products')
+    amount = models.PositiveIntegerField(default=1)
+    
+class Basket(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='user_cart')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='products')
     amount = models.PositiveIntegerField(default=1)
-    def __str__(self):
-        return f"{self.amount} x {self.product.name} for {self.user.username}"

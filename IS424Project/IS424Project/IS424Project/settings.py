@@ -24,9 +24,6 @@ SECRET_KEY = "django-insecure-nc@b#i!*&3l!5=n)bwr=0&&a2b*rlzq(#7jusu&-u_=yhw%kj5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-
 ALLOWED_HOSTS = []
 
 # Application definition
@@ -117,6 +114,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

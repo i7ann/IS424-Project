@@ -2,9 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+    <title>Cart Page</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
           integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
           crossorigin="anonymous">
@@ -31,28 +30,51 @@
           <h1 class="top-text">Shopping Cart</h1>
         </div>
       </div>
-      {% if orders %}
       <div class="row">
         <div class="col-12 text-center"> 
-                    <table id="cart-table">
-                      <tbody>
-                        {% for order in orders %}
-                        <tr>
-                          <td>{{ order.id }} - {{ order.product.name }}</td>
-                          <td>Price: {{ order.product.price }} SAR</td>
-                          <td>Amount: {{ order.amount }}</td>                        
-                        </tr>
-                        {% endfor %}
-                        <tr>
-                          <td>Total: {{ total_price }} SAR</td>
-                        </tr>
-                      </tbody>
-                    </table>
-        </div>
-        </div>
+          {% if orders %}
+            <table id="cart-table">
+              <tbody>
+                {% for order in orders %}
+                <tr>
+                  <td>{{ order.product.name }}</td>
+                  <td>Price: {{ order.item_total }} SAR</td>
+                  <td>
+                    <form method="post">
+                      {% csrf_token %}
+                      <input type="hidden" name="type" value="update">
+                      <input type="hidden" name="order_id" value="{{ order.id }}">
+                      Amount:
+                    <select name="amount" onchange="this.form.submit()">
+                    {% for i in list %}
+                    <option value="{{i}}" {% if order.amount == i %}selected{% endif %}>{{ i }}</option>
+                    {% endfor %}
+                    </select>
+                    </form>
+                    <td>
+                    <form method="post">
+                      {% csrf_token %}
+                    <input type="hidden" name="type" value="delete">
+                    <input type="hidden" name="order_id" value="{{ order.id }}">
+                    <input id="delete-button" type="submit" value="Delete">
+                    </form>
+                    </td>
+                  </td>                        
+                </tr>
+                {% endfor %}
+                <tr>
+                  <td>Total: {{ total_price }} SAR</td>
+                </tr>
+              </tbody>
+            </table>
+            <a href="{% url 'order' %}">
+          <button type="button">Order</button>
+          </a>
           {% else %}
               <p>You have no products yet.</p>
           {% endif %}
+        </div>
+        </div>
     </div>
   </body>
 </html>

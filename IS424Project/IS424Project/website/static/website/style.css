@@ -2,8 +2,6 @@ body {
   background-color: #faf3f3;
   font-family: Arial, sans-serif;
   text-align: center;
-  margin: 0;
-  padding: 0;
 }
 
 .welcome-text {
@@ -37,10 +35,19 @@ body {
 padding: 20px;
 background-color:  #f8f9fa;
 border: 1px solid #efeeee;
+text-align: center;
 }
 
 p {
   color: rgb(8, 8, 8);
+}
+
+#error-message {
+  color: rgb(255, 0, 0);
+}
+
+#add-message {
+color: #17992a;
 }
 
 h3 {
@@ -54,7 +61,7 @@ h4 {
   color: #333;
 }
 
-button, #Add{
+button, #Add, #Confirm {
   border: 1px solid #ccc;
   font-size: 18px;
   width: 200px;
@@ -64,12 +71,35 @@ button, #Add{
   border-radius: 8px;
 }
 
+#delete-button {
+  border: 1px solid #ccc;
+  font-size: 14px;
+  width: 70px;
+  margin-bottom: 5px;
+  background-color: #bc2b2b;
+  color: #f8f9fa;
+  border-radius: 8px;
+}
+
 #cart-table{
-  table-layout: fixed;
+  table-layout:auto;
   text-align: left;
   width: 90%;
   margin: 30px auto;
   padding: 12px 15px;
+}
+
+#product-image {
+  width: 200px;
+}
+
+#product-page {
+  padding-left: 150px;
+  padding-right: 150px;
+}
+
+#products-table{
+  margin:auto;
 }
 
 #cart-table tr {
